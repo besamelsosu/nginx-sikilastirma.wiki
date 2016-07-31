@@ -3,8 +3,8 @@ Bu dökümanda Ubuntu bir sistem üzerine kurulmuş Nginx HTTP sunucusunun güve
 Dökümanın yapısı;
 
 1. [Nginx Kurulumu](#1-nginx-kurulumu)
-2. [Nginx Sıkılaştırma Adımları](#2-nginx-sikilastirma-adimlari)
-3. [Test Betiğinin Kullanımı](#3-test-betiginin-kullanimi)
+2. [Nginx Sıkılaştırma Adımları](#2-nginx-s%C4%B1k%C4%B1la%C5%9Ft%C4%B1rma-ad%C4%B1mlar%C4%B1)
+3. [Test Betiğinin Kullanımı](#3-test-beti%C4%9Finin-kullan%C4%B1m%C4%B1)
 
 şeklindedir.
 
