@@ -138,8 +138,15 @@ TLS'in diğer sürümlerine göre çok daha güvenliksiz olan SSLv3'ün kullanı
 
 ## 3. Test Betiğinin Kullanımı <a href="test-betiginin-kullanimi" />
 
+Betiğimizde yapılandırma dosyalarının okunmasında yardımcı olacak kütüphanenin kurulumu için
 
-## Referanslar
+	pip install git+https://github.com/fatiherikli/nginxparser.git
+
+komutunu çalıştırıyoruz. Bundan sonra sadece betiğin kendisini çalıştırmamız ve çıkarttığı raporu okumamız yeterli.
+
+	./nginx-sikilastirma-rapor.py
+
+## 4. Referanslar
 
 1. [Nginx server security - hardening Nginx configuration](https://www.acunetix.com/blog/articles/nginx-server-security-hardening-configuration-1/)
 
