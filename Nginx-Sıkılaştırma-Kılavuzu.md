@@ -2,13 +2,13 @@ Bu dökümanda Ubuntu bir sistem üzerine kurulmuş Nginx HTTP sunucusunun güve
 
 Dökümanın yapısı;
 
-1. [[Nginx Kurulumu|nginx-kurulumu]]
-2. [[Nginx Sıkılaştırma Adımları|nginx-sikilastirma-adimlari]]
-3. [[Test Betiğinin Kullanımı|test-betiginin-kullanimi]]
+1. [[Nginx Kurulumu|1-nginx-kurulumu]]
+2. [[Nginx Sıkılaştırma Adımları|2-nginx-sikilastirma-adimlari]]
+3. [[Test Betiğinin Kullanımı|3-test-betiginin-kullanimi]]
 
-şeklinde olacaktır.
+şeklindedir.
 
-## 1. Nginx Kurulumu <a href="nginx-kurulumu" />
+## 1. Nginx Kurulumu
 
 Kurulumdan önce ve periyodik olarak sistemdeki bütün parçaları güncellemenin her zaman faydalı olacağını aklımızda bulundurarak 
 
@@ -26,7 +26,7 @@ Eğer zaten Nginx sisteminizde kuruluysa Nginx'i güncellemek için:
 
 komutunu çalıştırıyoruz.
 
-## 2. Nginx Sıkılaştırma Adımları <a href="nginx-sikilastirma-adimlari" />
+## 2. Nginx Sıkılaştırma Adımları
 
 ### 2.1. Nginx `server_tokens` direktifini kapatmak
 
@@ -136,7 +136,7 @@ TLS'in diğer sürümlerine göre çok daha güvenliksiz olan SSLv3'ün kullanı
 
 	add_header Strict-Transport-Security "max-age=31536000; includeSubdomains;";
 
-## 3. Test Betiğinin Kullanımı <a href="test-betiginin-kullanimi" />
+## 3. Test Betiğinin Kullanımı
 
 Betiğimizde yapılandırma dosyalarının okunmasında yardımcı olacak kütüphanenin kurulumu için
 
