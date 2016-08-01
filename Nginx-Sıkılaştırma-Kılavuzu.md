@@ -34,8 +34,9 @@ Sunucunun hakkında detaylı bilgi edinmek her zaman saldırganların işine yar
 
 Bunu engellemek için `/etc/nginx/nginx.conf` dosyasına aşağıdaki eklemeyi yapmamız gereklidir.
 
+	http {
 	...
-	        server_tokens off;
+		server_tokens off;
 	...
 
 ### 2.2. İstemci hata sayfalarını değiştirmek
@@ -44,8 +45,9 @@ Bunu engellemek için `/etc/nginx/nginx.conf` dosyasına aşağıdaki eklemeyi y
 
 Bunun önüne geçmek için bütün bu sayfaları kısmen daha az bilgi vermek amacıyla `/etc/nginx/nginx.conf` dosyasında `Not Found 404` sayfasıyla aşağıdaki gibi değiştiriyoruz.
 
+	http {
 	...
-	        error_page 401 403 404 /404.html;
+		error_page 401 403 404 /404.html;
 	...
 
 Eğer hatalı istekler hakkında bilgi almak istiyorsanız bunlara dair bilgiyi `/var/log/nginx/error.log` dosyasında görebilirsiniz.
@@ -54,6 +56,7 @@ Eğer hatalı istekler hakkında bilgi almak istiyorsanız bunlara dair bilgiyi 
 
 Saldırganların yaygın olarak kullandığı yöntemlerden biri olan Buffer Overflow saldırılarına karşı aşağıdaki buffer boyutlarını limitleyici direktiflerin `/etc/nginx/nginx.conf` dosyasına konulması önerilir.
 
+	http {
 	...
 		client_body_buffer_size 1k;
 		client_header_buffer_size 1k;
@@ -79,25 +82,27 @@ Bir çok senaryoda bu üç metod ihtiyaçları karşılamaya yeterlidir, elbette
 
 HTTP cevaplarında görülen `X-Frame-Options` başlığı istemci tarayıcılarına sunucumuz tarafından gönderilen sayfanın `<frame>` veya `<iframe>` içerisinde gösterilip gösterilmeyeceğine dair talimat verir. Doğru kullanılması halinde [Clickjacking](https://en.wikipedia.org/wiki/Clickjacking) saldırılarına engel olabilir. Bunu sağlamak için `/etc/nginx/nginx.conf` dosyasında `server` bölümüne `add_header X-Frame-Options "SAMEORIGIN";` eklenmesi gereklidir.
 
-	server {
+	http {
 	...
-	add_header X-Frame-Options "SAMEORIGIN";
+		add_header X-Frame-Options "SAMEORIGIN";
 	...
 
 ### 2.6. Nginx yapılandırmasına X-XSS-Protection başlığı eklemek
 
 HTTP cevaplarında görülen `X-XSS-Protection` başlığı modern istemci tarayıcılarında bulunan [Cross-site scripting](https://tr.wikipedia.org/wiki/Cross_site_scripting) filtrelerini aktif kılar. Doğru biçimde gönderilmesini sağlamak için `/etc/nginx/nginx.conf` dosyasına aşağıdaki düzenleme yapılmalıdır.
 
+	http {
 	...
-	add_header X-XSS-Protection "1; mode=block";
+		add_header X-XSS-Protection "1; mode=block";
 	...
 
 ### 2.7. Nginx yapılandırmasına Content-Security-Policy başlığı eklemek
 
 HTTP cevaplarında görülen `Content-Security-Policy` başlığı istemci tarayıcısına sunulan içeriğiniz üzerinde hangi eylemlere izin verilip verileyeceğine dair bilgi verir. Hayli karmaşık ve ihtiyaca göre değişken olabileceği için aşağıda sitenin yalnızca kendisiyle etkileşimine izin verecek şekilde olan bir örnek sunulmuştur.
 
+	http {
 	...
-	add_header Content-Security-Policy: "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'";
+		add_header Content-Security-Policy: "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'";
 	...
 
 İhtiyaçlarınıza göre özelleştirilmiş halini [cspisawesome](http://cspisawesome.com/) üzerinden yapabilir ve konu hakkında detaylı bilgiye [buradan](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) ulaşabilirsiniz.
