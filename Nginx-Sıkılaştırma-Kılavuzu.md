@@ -102,7 +102,7 @@ HTTP cevaplarında görülen `Content-Security-Policy` başlığı istemci taray
 
 	http {
 	...
-		add_header Content-Security-Policy: "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'";
+		add_header Content-Security-Policy "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'";
 	...
 
 İhtiyaçlarınıza göre özelleştirilmiş halini [cspisawesome](http://cspisawesome.com/) üzerinden yapabilir ve konu hakkında detaylı bilgiye [buradan](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) ulaşabilirsiniz.
