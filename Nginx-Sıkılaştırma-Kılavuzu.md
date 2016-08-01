@@ -55,8 +55,8 @@ Eğer hatalı istekler hakkında bilgi almak istiyorsanız bunlara dair bilgiyi 
 Saldırganların yaygın olarak kullandığı yöntemlerden biri olan Buffer Overflow saldırılarına karşı aşağıdaki buffer boyutlarını limitleyici direktiflerin `/etc/nginx/nginx.conf` dosyasına konulması önerilir.
 
 	...
-		client_body_buffer_size 1k
-		client_header_buffer_size 1k
+		client_body_buffer_size 1k;
+		client_header_buffer_size 1k;
 	...
 
 `client_body_buffer_size` istemciden gelecek isteklerin gövde kısmını tutacak olan buffer boyutunu kısıtlar, önerilen boyut 1 kilobyte'dır. Yalnızca ihtiyaca bağlı olarak artırılması gerekir.
@@ -97,7 +97,7 @@ HTTP cevaplarında görülen `X-XSS-Protection` başlığı modern istemci taray
 HTTP cevaplarında görülen `Content-Security-Policy` başlığı istemci tarayıcısına sunulan içeriğiniz üzerinde hangi eylemlere izin verilip verileyeceğine dair bilgi verir. Hayli karmaşık ve ihtiyaca göre değişken olabileceği için aşağıda sitenin yalnızca kendisiyle etkileşimine izin verecek şekilde olan bir örnek sunulmuştur.
 
 	...
-	Content-Security-Policy: "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'"
+	add_header Content-Security-Policy: "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'";
 	...
 
 İhtiyaçlarınıza göre özelleştirilmiş halini [cspisawesome](http://cspisawesome.com/) üzerinden yapabilir ve konu hakkında detaylı bilgiye [buradan](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) ulaşabilirsiniz.
