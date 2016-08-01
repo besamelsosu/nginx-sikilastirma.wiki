@@ -42,9 +42,8 @@ Bunu engellemek için `/etc/nginx/nginx.conf` dosyasına aşağıdaki eklemeyi y
 
 İstemcilerden hatalı istek gelmesi halinde cevap olarak gönderilen `Unauthorized 401` veya `Forbidden 403` sayfaları saldırganlara sistem hakkında detaylı bilgiler sağlayabilir.
 
-Bunun önüne geçmek için bütün bu sayfaları kısmen daha az bilgi vermek amacıyla `/etc/nginx/nginx.conf` dosyasında `server` bölümünde `Not Found 404` sayfasıyla aşağıdaki gibi değiştiriyoruz.
+Bunun önüne geçmek için bütün bu sayfaları kısmen daha az bilgi vermek amacıyla `/etc/nginx/nginx.conf` dosyasında `Not Found 404` sayfasıyla aşağıdaki gibi değiştiriyoruz.
 
-	server {
 	...
 	        error_page 401 403 404 /404.html;
 	...
@@ -56,8 +55,8 @@ Eğer hatalı istekler hakkında bilgi almak istiyorsanız bunlara dair bilgiyi 
 Saldırganların yaygın olarak kullandığı yöntemlerden biri olan Buffer Overflow saldırılarına karşı aşağıdaki buffer boyutlarını limitleyici direktiflerin `/etc/nginx/nginx.conf` dosyasına konulması önerilir.
 
 	...
-	client_body_buffer_size 1k
-	client_header_buffer_size 1k
+		client_body_buffer_size 1k
+		client_header_buffer_size 1k
 	...
 
 `client_body_buffer_size` istemciden gelecek isteklerin gövde kısmını tutacak olan buffer boyutunu kısıtlar, önerilen boyut 1 kilobyte'dır. Yalnızca ihtiyaca bağlı olarak artırılması gerekir.
