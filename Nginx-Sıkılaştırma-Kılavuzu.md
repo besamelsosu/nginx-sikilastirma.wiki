@@ -150,6 +150,8 @@ komutunu çalıştırıyoruz. Bundan sonra sadece betiğin kendisini çalıştı
 
 	./nginx-sikilastirma-rapor.py
 
+Hazırdaki haliyle [2.4](#24-%C4%B0htiya%C3%A7-duyulmayan-http-metodlar%C4%B1n%C4%B1-kapatmak), [2.6](#26-nginx-yap%C4%B1land%C4%B1rmas%C4%B1na-x-xss-protection-ba%C5%9Fl%C4%B1%C4%9F%C4%B1-eklemek), [2.7](#27-nginx-yap%C4%B1land%C4%B1rmas%C4%B1na-content-security-policy-ba%C5%9Fl%C4%B1%C4%9F%C4%B1-eklemek) numaralı maddelerin ve [2.8](#28-ssltls-kurulumunu-do%C4%9Fru-yapmak) numaralı maddedeki HSTS kontrolünün yapılamadığını belirtmek gerekir.
+
 ## 4. Referanslar
 
 1. [Nginx server security - hardening Nginx configuration](https://www.acunetix.com/blog/articles/nginx-server-security-hardening-configuration-1/)
